@@ -52,7 +52,7 @@ runs:
 
         mkdir -p "$(dirname "$OUTPUT")"
 
-        args=(-j "$JUNGLE" -f /connectiq/bin/api.mir -o "$OUTPUT" -c {{ inputs.accessControl }})
+        args=(-j "$JUNGLE" -f /connectiq/bin/api.mir -o "$OUTPUT" -c ${{ inputs.accessControl }})
         
         if [[ -n "${{ inputs.additionalArgs }}" ]]; then
           extra=(${{ inputs.additionalArgs }})
@@ -63,7 +63,7 @@ runs:
           -v "${{ github.workspace }}:/work" \
           -w /work \
           "$IMAGE" \
-          find ${{ inputs.sourceFolder }} -type f \
-            -name '*.mc' ${{ inputs.additionalFindArgs }} 
-            -exec \
+          find ${{ inputs.sourceFolder }} \
+            ${{ inputs.additionalFindArgs }}  \
+            -type f -name '*.mc' -exec \
               monkeydoc "${args[@]}" {} +
